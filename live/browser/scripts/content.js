@@ -10,7 +10,12 @@ function linkMark(request, response) {
   } = request;
   let index = 0;
   document.querySelectorAll(query).forEach((node) => {
-    if (node.href && node.href !== "#") {
+    if (
+      node.href &&
+      (
+        node.href.split(location.pathname).length == 1 ||
+        node.href.split(location.pathname)[1].charAt(0) !== "#")
+    ) {
       ++index;
       node.style.color = "red";
       node.style.backgroundColor = "yellow";
@@ -23,17 +28,22 @@ function linkOpen(request, response) {
   const {
     query
   } = request;
-  const nodes = document.querySelectorAll(query);
-  if (nodes.length <= 0) {
-    return;
-  }
-  if (nodes.length >= 32 && !confirm(`确认打开全部 ${nodes.length} 个链接吗？`)) {
-    return;
-  }
-  nodes.forEach((node) => {
-    if (node.href && node.href !== "#") {
-      window.open(node.href, "_blank");
+  const hrefs = [];
+  document.querySelectorAll(query).forEach((node) => {
+    if (
+      node.href &&
+      (
+        node.href.split(location.pathname).length == 1 ||
+        node.href.split(location.pathname)[1].charAt(0) !== "#")
+    ) {
+      hrefs.push(node.href);
     }
+  });
+  if (hrefs.length >= 32 && !confirm(`确认打开全部 ${hrefs.length} 个链接吗？`)) {
+    return;
+  }
+  hrefs.forEach(href => {
+    window.open(href, "_blank");
   });
 }
 
