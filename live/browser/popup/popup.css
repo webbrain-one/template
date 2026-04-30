@@ -1,0 +1,22 @@
+main {
+  padding: 1rem 1rem 0 1rem;
+}
+
+#link_query {
+  width: 20rem;
+  color: #000;
+}
+
+#refresh_interval {
+  width: 4rem;
+  color: #000;
+}
+
+.container {
+  margin-bottom: 1rem;
+}
+
+.container button {
+  display: flex;
+  white-space: nowrap;
+}

@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "碧螺萧萧",
+  "version": "1.0.0",
+  "description": "碧螺萧萧",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "notifications"
+  ],
+  "action": {
+    "default_icon": "images/icon.png",
+    "default_popup": "popup/popup.html",
+    "default_title": "碧螺萧萧"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "scripts/content.js"
+      ],
+      "matches": [
+        "*://*/*"
+      ]
+    }
+  ]
+}
