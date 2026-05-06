@@ -1,0 +1,1 @@
+.threadlist table:last-child th span a
