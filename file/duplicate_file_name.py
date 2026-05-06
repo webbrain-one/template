@@ -13,7 +13,16 @@ parser.add_argument(
 parser.add_argument(
     "--check_suffix",
     type=str,
-    default=[".avi", ".mp4", ".mkv", ".zip"],
+    default=[
+        # --
+        ".avi",
+        ".flv",
+        ".mp4",
+        ".mkv",
+        ".mov",
+        # --
+        ".zip",
+    ],
     help="输入校验文件后缀",
     nargs="+",
 )
@@ -21,13 +30,24 @@ parser.add_argument(
     "--uknow_suffix",
     type=str,
     default=[
-        ".png",
+        # --
         ".gif",
+        ".png",
         ".jpg",
         ".jpeg",
+        # --
         ".avi",
+        ".flv",
         ".mp4",
         ".mkv",
+        ".mov",
+        # --
+        ".ass",
+        ".srt",
+        ".txt",
+        ".pdf",
+        ".doc",
+        ".docx",
         ".zip",
         ".torrent",
     ],

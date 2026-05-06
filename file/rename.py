@@ -13,14 +13,14 @@ parser.add_argument(
     "--prefix",
     type=str,
     default=["."],
-    help="输入文件前缀：.",
+    help="输入文件前缀: .",
     nargs="+",
 )
 parser.add_argument(
     "--suffix",
     type=str,
     default=[".torrent"],
-    help="输入文件后缀：.jpg .png .mp4 .mkv .torrent",
+    help="输入文件后缀: .avi .flv .mp4 .mkv .mov",
     nargs="+",
 )
 args = parser.parse_args()

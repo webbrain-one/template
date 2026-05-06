@@ -16,8 +16,8 @@ parser.add_argument(
 parser.add_argument(
     "--suffix",
     type=str,
-    default=[".png", ".jpg", ".jpeg"],
-    help="输入文件后缀：.png .jpg .jpeg",
+    default=[".gif", ".png", ".jpg", ".jpeg"],
+    help="输入文件后缀: .gif .png .jpg .jpeg",
     nargs="+",
 )
 parser.add_argument("--hist_limit", type=float, default=0.8, help="输入HIST比较阈值")

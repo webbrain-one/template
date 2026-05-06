@@ -14,7 +14,7 @@ parser.add_argument(
     "--suffix",
     type=str,
     default=[".torrent"],
-    help="输入文件后缀：.jpg .png .mp4 .mkv .torrent",
+    help="输入文件后缀: .avi .flv .mp4 .mkv .mov",
     nargs="+",
 )
 args = parser.parse_args()

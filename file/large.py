@@ -12,7 +12,7 @@ parser.add_argument(
     "--source", type=str, default=["./"], help="输入目录路径", nargs="+"
 )
 args = parser.parse_args()
-size = args.size * (1024 ** 3)
+size = args.size * (1024**3)
 source = list(set(args.source))
 
 
@@ -26,8 +26,10 @@ def format_file_size(size_bytes):
     else:
         return f"{size_bytes / (1024**3):.2f} GB"
 
+
 file_count = 0
 total_size = 0
+
 
 def list_file(path):
     for filename in os.listdir(path):
