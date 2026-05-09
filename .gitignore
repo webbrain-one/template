@@ -1,6 +1,7 @@
 .cxx
 .idea
 .gradle
+.vscode
 
 __pycache__
 .pytest_cache

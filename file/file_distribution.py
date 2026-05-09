@@ -1,5 +1,4 @@
 import os
-import sys
 import argparse
 
 """
@@ -7,31 +6,9 @@ import argparse
 """
 
 parser = argparse.ArgumentParser(description="查找文件大小分布情况")
-parser.add_argument("source", type=str, default=["./"], help="输入目录路径", nargs="+")
+parser.add_argument("path", type=str, default=["./"], help="输入文件目录", nargs="+")
 args = parser.parse_args()
-source = list(set(args.source))
-
-file_count = 0
-file_size_distribution = {
-    "8-MB": 0,
-    "64-MB": 0,
-    "512-MB": 0,
-    "1-GB": 0,
-    "2-GB": 0,
-    "3-GB": 0,
-    "4-GB": 0,
-    "4+GB": 0,
-}
-file_type_distribution = {
-    "文档": 0,
-    "图片": 0,
-    "视频": 0,
-}
-file_type_mapping = {
-    "文档": [".ass", ".srt", ".txt", ".pdf", ".doc", ".docx", ".zip", ".torrent"],
-    "图片": [".gif", ".png", ".jpg", ".jpeg"],
-    "视频": [".avi", ".flv", ".mp4", ".mkv", ".mov"],
-}
+path = list(set(args.path))
 
 
 def list_file(path):
@@ -51,6 +28,8 @@ def list_file(path):
                     bool_file_type = True
                     break
             if not bool_file_type:
+                global unknown_file_count
+                unknown_file_count += 1
                 print(f"未知文件类型: {suffix}")
                 continue
             file_size = os.path.getsize(file_path)
@@ -71,18 +50,47 @@ def list_file(path):
             else:
                 file_size_distribution["4+GB"] += 1
         elif os.path.isdir(file_path):
+            if len(os.listdir(file_path)) == 0:
+                print(f"空文件夹: {file_path}")
+                continue
             list_file(file_path)
         else:
             print(f"未知文件类型: {filename}")
 
 
-for path in source:
-    list_file(path)
+file_count = 0
+unknown_file_count = 0
+file_size_distribution = {
+    "8-MB": 0,
+    "64-MB": 0,
+    "512-MB": 0,
+    "1-GB": 0,
+    "2-GB": 0,
+    "3-GB": 0,
+    "4-GB": 0,
+    "4+GB": 0,
+}
+file_type_distribution = {
+    "文档": 0,
+    "图片": 0,
+    "视频": 0,
+}
+file_type_mapping = {
+    "文档": [".ass", ".srt", ".zip", ".torrent"],
+    "图片": [".gif", ".png", ".jpg", ".jpeg"],
+    "视频": [".avi", ".flv", ".mp4", ".mkv", ".mov"],
+}
+
+for v in path:
+    list_file(v)
+
 print("-----------------文件大小分布-----------------")
 for size, count in file_size_distribution.items():
     print(f"{size:<6}: {count:>4}")
+
 print("-----------------文件类型分布-----------------")
 for file_type, count in file_type_distribution.items():
     print(f"{file_type:<6}: {count:>4}")
+    
 print("-----------------")
-print(f"共 {file_count} 个文件")
+print(f"文件数量: {file_count} 未知文件数量: {unknown_file_count}")

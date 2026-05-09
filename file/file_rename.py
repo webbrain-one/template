@@ -6,9 +6,7 @@ import argparse
 """
 
 parser = argparse.ArgumentParser(description="文件重新命名")
-parser.add_argument(
-    "--source", type=str, default=["./"], help="输入文件路径", nargs="+"
-)
+parser.add_argument("path", type=str, default=["./"], help="输入文件目录", nargs="+")
 parser.add_argument(
     "--prefix",
     type=str,
@@ -20,11 +18,11 @@ parser.add_argument(
     "--suffix",
     type=str,
     default=[".torrent"],
-    help="输入文件后缀: .avi .flv .mp4 .mkv .mov",
+    help="输入文件后缀: .torrent",
     nargs="+",
 )
 args = parser.parse_args()
-source = list(set(args.source))
+path = list(set(args.path))
 prefix = list(set(args.prefix))
 suffix = list(set(args.suffix))
 
@@ -36,24 +34,30 @@ def rename(path):
             continue
         file_path = os.path.join(path, filename)
         if os.path.isfile(file_path):
-            if any(filename.lower().endswith(value) for value in suffix):
+            if filename.lower().endswith(tuple(suffix)):
                 for value in prefix:
                     if filename.startswith(value):
                         target = os.path.join(path, filename[len(value) :])
                         if os.path.exists(target):
+                            global rename_fail_count
+                            rename_fail_count += 1
                             print(f"重命名文件已存在: {target}")
                             continue
+                        global rename_success_count
+                        rename_success_count += 1
                         print(f"rename: {filename} -> {target}")
                         os.rename(file_path, target)
                         break
         elif os.path.isdir(file_path):
-            if len(os.listdir(file_path)) == 0:
-                print(f"空文件夹: {file_path}")
-                continue
             rename(file_path)
         else:
             print(f"未知文件类型: {filename}")
 
 
-for path in source:
-    rename(path)
+rename_fail_count = 0
+rename_success_count = 0
+
+for v in path:
+    rename(v)
+
+print(f"成功: {rename_success_count} 失败: {rename_fail_count}")
