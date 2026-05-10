@@ -19,6 +19,7 @@ parser.add_argument(
         ".mp4",
         ".mkv",
         ".mov",
+        ".rmvb",
         # --
         ".zip",
     ],

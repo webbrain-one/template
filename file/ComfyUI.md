@@ -4,7 +4,7 @@
 * https://docs.comfy.org/zh/development/overview
 * https://docs.comfy.org/zh/built-in-nodes/overview
 
-https://docs.comfy.org/zh/interface/overview
+https://docs.comfy.org/zh/tutorials/basic/image-to-image
 
 ## 安装运行
 

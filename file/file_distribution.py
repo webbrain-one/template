@@ -14,6 +14,8 @@ path = list(set(args.path))
 def list_file(path):
     for filename in os.listdir(path):
         # 系统保护文件
+        if filename == "$RECYCLE.BIN":
+            continue
         if filename == "System Volume Information":
             continue
         file_path = os.path.join(path, filename)
@@ -30,7 +32,7 @@ def list_file(path):
             if not bool_file_type:
                 global unknown_file_count
                 unknown_file_count += 1
-                print(f"未知文件类型: {suffix}")
+                print(f"未知文件类型: {path} {filename}")
                 continue
             file_size = os.path.getsize(file_path)
             if file_size < 8 * (1024**2):
@@ -55,7 +57,7 @@ def list_file(path):
                 continue
             list_file(file_path)
         else:
-            print(f"未知文件类型: {filename}")
+            print(f"未知文件类型: {path} {filename}")
 
 
 file_count = 0
@@ -73,12 +75,14 @@ file_size_distribution = {
 file_type_distribution = {
     "文档": 0,
     "图片": 0,
+    "音频": 0,
     "视频": 0,
 }
 file_type_mapping = {
-    "文档": [".ass", ".srt", ".zip", ".torrent"],
+    "文档": [".ass", ".ssa", ".srt", ".7z", ".zip", ".rar", ".txt", ".torrent"],
     "图片": [".gif", ".png", ".jpg", ".jpeg"],
-    "视频": [".avi", ".flv", ".mp4", ".mkv", ".mov"],
+    "音频": [".mp3", ".wav", ".aac"],
+    "视频": [".ts", ".avi", ".flv", ".m4v", ".mp4", ".mpg", ".mkv", ".mov", ".wmv", ".rm", ".rmvb", ".divx", ".webm"],
 }
 
 for v in path:
