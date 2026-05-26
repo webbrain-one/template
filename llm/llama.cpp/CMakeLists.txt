@@ -11,6 +11,10 @@ set(CMAKE_CXX_STANDARD 17)
 # )
 # FetchContent_MakeAvailable(llama)
 
+add_compile_options("$<$<C_COMPILER_ID:MSVC>:/utf-8>")
+add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/utf-8>")
+add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/Zc:__cplusplus>")
+
 set(LLAMA_STANDALONE OFF CACHE BOOL "" FORCE)
 
 set(LLAMA_BUILD_UI OFF CACHE BOOL "" FORCE)
